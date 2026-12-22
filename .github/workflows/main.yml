@@ -15,7 +15,7 @@ jobs:
       - name: Prepare project
         run: |
           mkdir -p www
-          cp sales-app.html www/index.html
+          cp ventes_mobile_v7.html www/index.html
           npm install
           echo '{"appId":"com.sales.app","appName":"Sales","webDir":"www"}' > capacitor.config.json
       - run: npx cap add android
