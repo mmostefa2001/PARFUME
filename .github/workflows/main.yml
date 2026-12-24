@@ -15,15 +15,9 @@ jobs:
       - name: Prepare project
         run: |
           mkdir -p www
-          cp ventes_mobile_v15.html www/index.html
-          npm install
-                - name: Prepare project
-        run: |
-          mkdir -p www
-          cp ventes_mobile_v15.html www/index.html
+          cp "$(ls ventes_mobile_v*.html | sort -V | tail -n 1)" www/index.html
           npm install
           npm install @capacitor/app@$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]")
-          echo '{"appId":"com.sales.app","appName":"Sales","webDir":"www"}' > capacitor.config.json
           echo '{"appId":"com.sales.app","appName":"Sales","webDir":"www"}' > capacitor.config.json
       - run: npx cap add android
       - run: npx cap sync android
