@@ -20,7 +20,7 @@ jobs:
                 - name: Prepare project
         run: |
           mkdir -p www
-          cp ventes_mobile_v12.html www/index.html
+          cp ventes_mobile_v15.html www/index.html
           npm install
           npm install @capacitor/app@$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]")
           echo '{"appId":"com.sales.app","appName":"Sales","webDir":"www"}' > capacitor.config.json
